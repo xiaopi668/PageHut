@@ -109,6 +109,7 @@ func (w *Web) dashboardPage(rw http.ResponseWriter, r *http.Request) {
 		"CountLimit": cntLimit,
 		"SizeLimit":  sizeLimit,
 		"ReviewOn":   st.ReviewEnabled,
+		"SitesHost":  st.SitesHost,
 	})
 }
 

@@ -27,32 +27,32 @@
   <form method="post" action="/review/{{.Data.Project.ID}}">
     <input type="hidden" name="_csrf" value="{{.CSRF}}">
     <input type="hidden" name="action" value="approve">
-    <p><button class="btn primary" type="submit" onclick="return confirm('确认通过该项目的审核？')">✓ 通过并发布</button></p>
+    <p><button class="btn primary" type="submit" data-confirm="确认通过该项目的审核？">✓ 通过并发布</button></p>
   </form>
   <form method="post" action="/review/{{.Data.Project.ID}}">
     <input type="hidden" name="_csrf" value="{{.CSRF}}">
     <input type="hidden" name="action" value="reject">
     <label>驳回理由（必填，将通知项目所有者）<textarea name="reason" rows="3" placeholder="请说明驳回原因"></textarea></label>
-    <button class="btn danger" type="submit" onclick="return confirm('确认驳回该项目？')">✗ 驳回</button>
+    <button class="btn danger" type="submit" data-confirm="确认驳回该项目？">✗ 驳回</button>
   </form>
   {{else}}
   <p class="muted">该项目当前不在待审核状态。</p>
   {{end}}
 
   {{if .Data.IsAdmin}}
-  <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0">
+  <hr>
   <p class="help">管理员操作：</p>
   <div class="inline-form">
     <form method="post" action="/review/{{.Data.Project.ID}}" class="inline">
       <input type="hidden" name="_csrf" value="{{.CSRF}}">
       <input type="hidden" name="action" value="publish">
-      <button class="btn" type="submit" onclick="return confirm('跳过审核直接发布？')">强制发布</button>
+      <button class="btn" type="submit" data-confirm="跳过审核直接发布？">强制发布</button>
     </form>
     <form method="post" action="/review/{{.Data.Project.ID}}" class="inline-form">
       <input type="hidden" name="_csrf" value="{{.CSRF}}">
       <input type="hidden" name="action" value="suspend">
       <label>下架原因（可选）<input name="reason" placeholder="选填"></label>
-      <button class="btn danger" type="submit" onclick="return confirm('确认下架该项目？')">下架</button>
+      <button class="btn danger" type="submit" data-confirm="确认下架该项目？">下架</button>
     </form>
   </div>
   {{end}}
@@ -61,7 +61,8 @@
 {{if .Data.History}}
 <div class="card">
   <h3>审核记录</h3>
-  <table class="list">
+  <div class="table-wrap">
+<table class="list">
     <tr><th>时间</th><th>审核人</th><th>动作</th><th>理由</th></tr>
     {{range .Data.History}}
     <tr>
@@ -72,6 +73,7 @@
     </tr>
     {{end}}
   </table>
+</div>
 </div>
 {{end}}
 {{end}}

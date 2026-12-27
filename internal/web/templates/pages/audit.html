@@ -2,6 +2,7 @@
 <h2>操作日志 <span class="muted small">共 {{.Data.Total}} 条</span></h2>
 
 {{if .Data.Entries}}
+<div class="table-wrap">
 <table class="list">
   <tr><th style="width:150px">时间</th><th style="width:130px">操作者</th><th style="width:170px">动作</th><th>详情</th></tr>
   {{range .Data.Entries}}
@@ -13,6 +14,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 <div class="pagination">
   {{if gt .Data.Page 1}}<a class="btn small" href="/admin/audit?page={{sub1 .Data.Page}}">上一页</a>{{end}}
   <span class="muted small">第 {{.Data.Page}} / {{.Data.Pages}} 页</span>

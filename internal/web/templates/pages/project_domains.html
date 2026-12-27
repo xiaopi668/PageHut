@@ -17,6 +17,7 @@
 {{end}}
 
 {{if .Data.Domains}}
+<div class="table-wrap">
 <table class="list">
   <tr><th>域名</th><th>状态</th><th>验证链接</th><th>申请时间</th>{{if .Data.CanManage}}<th style="width:240px">操作</th>{{end}}</tr>
   {{range .Data.Domains}}
@@ -33,7 +34,7 @@
         <button class="btn small" type="submit">立即检查</button>
       </form>
       {{end}}
-      <form method="post" action="/projects/{{$.Data.Project.ID}}/domains/{{.ID}}/delete" class="inline" onsubmit="return confirm('删除域名 {{.Domain}} 的绑定申请？')">
+      <form method="post" action="/projects/{{$.Data.Project.ID}}/domains/{{.ID}}/delete" class="inline" data-confirm="删除域名 {{.Domain}} 的绑定申请？">
         <input type="hidden" name="_csrf" value="{{$.CSRF}}">
         <button class="btn small danger" type="submit">删除</button>
       </form>
@@ -42,6 +43,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 
 <div class="card" style="margin-top:1.2rem">
   <h3>验证方法</h3>

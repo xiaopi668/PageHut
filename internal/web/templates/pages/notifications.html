@@ -8,9 +8,10 @@
 </div>
 
 {{if .Data.List}}
+<div class="table-wrap">
 <table class="list">
   {{range .Data.List}}
-  <tr {{if not .Read}}style="background:rgba(87,212,245,.09);box-shadow:inset 3px 0 0 var(--accent)"{{end}}>
+  <tr{{if not .Read}} class="unread"{{end}}>
     <td>
       <b>{{.Title}}</b>
       <div class="small muted">{{.Body}}</div>
@@ -19,6 +20,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 {{else}}
 <div class="empty">暂无通知。</div>
 {{end}}

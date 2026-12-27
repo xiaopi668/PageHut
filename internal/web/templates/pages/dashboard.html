@@ -20,6 +20,7 @@
 </div>
 
 {{if .Data.Projects}}
+<div class="table-wrap">
 <table class="list">
   <tr><th>项目</th><th>访问地址</th><th>状态</th><th>大小</th><th>更新时间</th><th></th></tr>
   {{range .Data.Projects}}
@@ -33,6 +34,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 {{else}}
 <div class="empty">还没有项目，点击右上角「创建项目」开始托管你的第一个静态站。</div>
 {{end}}

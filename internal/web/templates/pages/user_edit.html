@@ -49,12 +49,14 @@
 {{if .Data.Projects}}
 <div class="card">
   <h3>该项目用户的项目</h3>
-  <table class="list">
+  <div class="table-wrap">
+<table class="list">
     <tr><th>项目</th><th>访问路径</th><th>状态</th><th>大小</th></tr>
     {{range .Data.Projects}}
     <tr><td><a href="/projects/{{.ID}}">{{.Name}}</a></td><td class="mono">{{.Slug}}</td><td><span class="badge {{statusClass .Status}}">{{statusName .Status}}</span></td><td>{{bytesize .Size}}</td></tr>
     {{end}}
   </table>
+</div>
 </div>
 {{end}}
 
@@ -62,7 +64,7 @@
 <div class="card danger-zone">
   <h3>删除用户</h3>
   <p class="help">将删除该用户及其全部项目（含站点文件），不可恢复。</p>
-  <form method="post" action="/admin/users/{{.Data.Target.ID}}/delete" onsubmit="return confirm('确认删除用户 {{.Data.Target.Username}} 及其全部项目？')">
+  <form method="post" action="/admin/users/{{.Data.Target.ID}}/delete" data-confirm="确认删除用户 {{.Data.Target.Username}} 及其全部项目？">
     <input type="hidden" name="_csrf" value="{{.CSRF}}">
     <button class="btn danger" type="submit">删除用户</button>
   </form>

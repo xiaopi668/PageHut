@@ -8,10 +8,11 @@
 </div>
 
 {{if ne .Data.Mode "invite"}}
-<div class="alert" style="background:var(--info-bg);color:var(--info);border:1px solid #bfdbfe">当前注册模式为「{{registrationModeName .Data.Mode}}」，邀请码仅在「邀请码注册」模式下生效。可在 <a href="/admin/settings">系统设置</a> 中切换。</div>
+<div class="alert info">当前注册模式为「{{registrationModeName .Data.Mode}}」，邀请码仅在「邀请码注册」模式下生效。可在 <a href="/admin/settings">系统设置</a> 中切换。</div>
 {{end}}
 
 {{if .Data.Invites}}
+<div class="table-wrap">
 <table class="list">
   <tr><th>邀请码</th><th>创建人</th><th>使用者</th><th>创建时间</th><th>使用时间</th><th></th></tr>
   {{range .Data.Invites}}
@@ -33,6 +34,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 {{else}}
 <div class="empty">还没有邀请码，点击右上角生成。</div>
 {{end}}

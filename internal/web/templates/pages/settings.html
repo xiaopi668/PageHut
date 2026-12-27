@@ -13,7 +13,7 @@
         <option value="closed" {{if eq .Data.S.RegistrationMode "closed"}}selected{{end}}>关闭注册（仅管理员建号）</option>
       </select>
     </label>
-    <label style="display:flex;align-items:center;gap:.5rem;color:var(--text)">
+    <label class="check">
       <input type="checkbox" name="review_enabled" value="1" style="width:auto" {{if .Data.S.ReviewEnabled}}checked{{end}}>
       启用审核（开启时项目需审核通过才能访问；关闭时上传即发布）
     </label>
@@ -48,7 +48,7 @@
         <option value="slider" {{if eq .Data.S.CaptchaProvider "slider"}}selected{{end}}>滑动拼图验证</option>
       </select>
     </label>
-    <label style="display:flex;align-items:center;gap:.5rem;color:var(--text)">
+    <label class="check">
       <input type="checkbox" name="captcha_on_login" value="1" style="width:auto" {{if .Data.S.CaptchaOnLogin}}checked{{end}}>
       登录页也要求人机验证
     </label>
@@ -79,7 +79,7 @@
       <label>密码<input type="password" name="smtp_pass" value="" placeholder="{{if .Data.S.SMTPPass}}已配置，留空不修改{{else}}无认证可留空{{end}}" autocomplete="new-password"></label>
       <label>发件人<input name="smtp_from" value="{{.Data.S.SMTPFrom}}" placeholder="noreply@example.com"></label>
     </div>
-    <label style="display:flex;align-items:center;gap:.5rem;color:var(--text)">
+    <label class="check">
       <input type="checkbox" name="email_verify_required" value="1" style="width:auto" {{if .Data.S.EmailVerifyRequired}}checked{{end}}>
       注册必须完成邮箱验证（需先填好 SMTP 与发件人）
     </label>
@@ -88,7 +88,7 @@
   <div class="card">
     <h3>OIDC 单点登录</h3>
     <p class="help">标准 OpenID Connect（仅 RS256）。首次登录会按邮箱关联本地账号，关联不上则自动建号（默认角色见下）。</p>
-    <label style="display:flex;align-items:center;gap:.5rem;color:var(--text)">
+    <label class="check">
       <input type="checkbox" name="oidc_enabled" value="1" style="width:auto" {{if .Data.S.OIDCEnabled}}checked{{end}}>
       启用 OIDC 登录（登录页显示入口按钮）
     </label>

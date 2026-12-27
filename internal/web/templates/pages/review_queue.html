@@ -1,6 +1,7 @@
 {{define "content"}}
 <h2>审核队列</h2>
 {{if .Data.List}}
+<div class="table-wrap">
 <table class="list">
   <tr><th>项目</th><th>访问路径</th><th>所有者</th><th>大小</th><th>提交时间</th><th></th></tr>
   {{range .Data.List}}
@@ -14,6 +15,7 @@
   </tr>
   {{end}}
 </table>
+</div>
 {{else}}
 <div class="empty">没有待审核的项目 🎉</div>
 {{end}}

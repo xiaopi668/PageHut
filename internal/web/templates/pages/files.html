@@ -29,6 +29,7 @@
 {{end}}
 
 {{if .Data.Entries}}
+<div class="table-wrap">
 <table class="list">
   <tr><th>名称</th><th>大小</th><th>修改时间</th>{{if .Data.CanManage}}<th style="width:220px">操作</th>{{end}}</tr>
   {{range .Data.Entries}}
@@ -38,7 +39,7 @@
     <td class="muted">-</td>
     <td class="muted">{{timefmt .ModTime}}</td>
     {{if $.Data.CanManage}}
-    <td><form method="post" action="/projects/{{$.Data.Project.ID}}/file/delete" class="inline" onsubmit="return confirm('删除目录 {{.Name}} 及其全部内容？')">
+    <td><form method="post" action="/projects/{{$.Data.Project.ID}}/file/delete" class="inline" data-confirm="删除目录 {{.Name}} 及其全部内容？">
       <input type="hidden" name="_csrf" value="{{$.CSRF}}">
       <input type="hidden" name="dir" value="{{$.Data.Dir}}">
       <input type="hidden" name="path" value="{{if eq $.Data.Dir "."}}{{.Name}}{{else}}{{$.Data.Dir}}/{{.Name}}{{end}}">
@@ -54,7 +55,7 @@
     {{if $.Data.CanManage}}
     <td class="actions">
       <a class="btn small" href="/projects/{{$.Data.Project.ID}}/file/download?path={{if eq $.Data.Dir "."}}{{urlquery .Name}}{{else}}{{urlquery $.Data.Dir}}/{{urlquery .Name}}{{end}}">下载</a>
-      <form method="post" action="/projects/{{$.Data.Project.ID}}/file/delete" class="inline" onsubmit="return confirm('删除文件 {{.Name}}？')">
+      <form method="post" action="/projects/{{$.Data.Project.ID}}/file/delete" class="inline" data-confirm="删除文件 {{.Name}}？">
         <input type="hidden" name="_csrf" value="{{$.CSRF}}">
         <input type="hidden" name="dir" value="{{$.Data.Dir}}">
         <input type="hidden" name="path" value="{{if eq $.Data.Dir "."}}{{.Name}}{{else}}{{$.Data.Dir}}/{{.Name}}{{end}}">
@@ -66,6 +67,7 @@
   {{end}}
   {{end}}
 </table>
+</div>
 {{else}}
 <div class="empty">该目录为空。{{if .Data.CanManage}}上传文件或创建目录开始建站。{{end}}</div>
 {{end}}
